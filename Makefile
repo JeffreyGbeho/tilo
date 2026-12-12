@@ -3,6 +3,9 @@ SRC     = src/$(UUID)
 USERDIR = $(HOME)/.local/share/cinnamon/extensions/$(UUID)
 SYSDIR  = $(DESTDIR)/usr/share/cinnamon/extensions/$(UUID)
 
+# One folder per concern. See the README for what belongs where.
+LIBDIRS = layout windows ui system
+
 .PHONY: help install install-user dev-link uninstall uninstall-user check test live-test deb apt-repo pot spices publish restart
 
 help:
@@ -27,12 +30,16 @@ help:
 # System-wide install, used by the .deb package.
 # Places files and NOTHING else: never writes to dconf.
 install:
-	install -d $(SYSDIR)/lib
+	install -d $(SYSDIR)
 	install -m 644 $(SRC)/metadata.json        $(SYSDIR)/
 	install -m 644 $(SRC)/extension.js         $(SYSDIR)/
 	install -m 644 $(SRC)/settings-schema.json $(SYSDIR)/
 	install -m 644 $(SRC)/stylesheet.css       $(SYSDIR)/
-	install -m 644 $(SRC)/lib/*.js             $(SYSDIR)/lib/
+	@# lib/ is split into one folder per concern; keep that structure.
+	@for dir in $(LIBDIRS); do \
+		install -d $(SYSDIR)/lib/$$dir; \
+		install -m 644 $(SRC)/lib/$$dir/*.js $(SYSDIR)/lib/$$dir/; \
+	done
 	@# Translations. The .pot is a template and belongs in the source tree
 	@# only; a binary package ships compiled catalogues. Cinnamon's own
 	@# installer compiles po/ inside the xlet, but a system install has to
@@ -69,7 +76,7 @@ uninstall-user:
 	rm -rf $(USERDIR)
 
 check:
-	@for f in $(SRC)/extension.js $(SRC)/lib/*.js; do \
+	@for f in $(SRC)/extension.js $(SRC)/lib/*/*.js; do \
 		node --check $$f && echo "  OK  $$f" || exit 1; \
 	done
 	@for f in $(SRC)/metadata.json $(SRC)/settings-schema.json; do \

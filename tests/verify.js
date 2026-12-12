@@ -59,22 +59,22 @@ const ok = (c, label, detail = '') => {
 };
 
 console.log('Module loading (Cinnamon resolution rules)');
-for (const m of ['./extension', './lib/logger', './lib/geometry', './lib/windowMover',
-                 './lib/layouts', './lib/configGuard', './lib/dragWatcher',
-                 './lib/layoutPicker', './lib/layoutTree', './lib/zoneEditor', './lib/tileGroup', './lib/savedGroups', './lib/groupSwitcher', './lib/i18n', './lib/hoverIntent', './lib/motion']) {
+for (const m of ['./extension', './lib/system/logger', './lib/layout/geometry', './lib/windows/windowMover',
+                 './lib/layout/layouts', './lib/system/configGuard', './lib/windows/dragWatcher',
+                 './lib/ui/layoutPicker', './lib/layout/layoutTree', './lib/ui/zoneEditor', './lib/windows/tileGroup', './lib/windows/savedGroups', './lib/ui/groupSwitcher', './lib/system/i18n', './lib/ui/hoverIntent', './lib/ui/motion']) {
   try { cinnamonRequire(m); ok(true, `loads ${m}`); }
   catch (e) { ok(false, `loads ${m}`, String(e.message).split('\n')[0]); }
 }
 const Ext = cinnamonRequire('./extension');
 ok(['init', 'enable', 'disable'].every(f => typeof Ext[f] === 'function'),
    'extension exports init/enable/disable (required by extension.js:102)');
-ok(typeof cinnamonRequire('./lib/dragWatcher').DragWatcher === 'function',
+ok(typeof cinnamonRequire('./lib/windows/dragWatcher').DragWatcher === 'function',
    'dragWatcher exports DragWatcher');
-ok(typeof cinnamonRequire('./lib/layoutPicker').LayoutPicker === 'function',
+ok(typeof cinnamonRequire('./lib/ui/layoutPicker').LayoutPicker === 'function',
    'layoutPicker exports LayoutPicker');
 
-const Geometry = cinnamonRequire('./lib/geometry');
-const Layouts = cinnamonRequire('./lib/layouts');
+const Geometry = cinnamonRequire('./lib/layout/geometry');
+const Layouts = cinnamonRequire('./lib/layout/layouts');
 const WA = { x: 0, y: 0, width: 1920, height: 1040 };   // 1080 minus a 40px panel
 
 for (const [inner, outer] of [[0, 0], [8, 8]]) {
@@ -102,7 +102,7 @@ for (const [inner, outer] of [[0, 0], [8, 8]]) {
   ok(grid.length === 12 && col === 0, 'grid 4x3: 12 zones, no overlap', `${col} collisions`);
 }
 
-const Tree = cinnamonRequire('./lib/layoutTree');
+const Tree = cinnamonRequire('./lib/layout/layoutTree');
 const { leaf, branch } = Tree;
 
 console.log('\nLayout tree');
@@ -161,7 +161,7 @@ ok(JSON.stringify(Layouts.layoutById('main-side').zones[0]) === JSON.stringify([
    'main-side keeps its two thirds column');
 
 console.log('\nTranslation');
-const I18n = cinnamonRequire('./lib/i18n');
+const I18n = cinnamonRequire('./lib/system/i18n');
 ok(typeof I18n._ === 'function', 'i18n exports a translation function');
 ok(I18n._('Two halves') === 'Two halves', 'an untranslated string comes back unchanged');
 ok(Layouts.layoutById('halves').name === 'Two halves', 'layout names go through it');

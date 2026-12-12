@@ -1,6 +1,6 @@
 /* tilo - rectangle arithmetic. Never touches a window. */
 
-const Logger = require('./lib/logger');
+const Logger = require('./lib/system/logger');
 
 /*
  * The real work area of the monitor holding the window: screen resolution MINUS

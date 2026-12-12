@@ -18,10 +18,10 @@
 const St = require('gi.St');
 const Main = require('ui.main');
 const Mainloop = require('mainloop');
-const Layouts = require('./lib/layouts');
-const Geometry = require('./lib/geometry');
-const Motion = require('./lib/motion');
-const Logger = require('./lib/logger');
+const Layouts = require('./lib/layout/layouts');
+const Geometry = require('./lib/layout/geometry');
+const Motion = require('./lib/ui/motion');
+const Logger = require('./lib/system/logger');
 
 /* The bar. Thumbnail proportions are a mini screen, roughly 16:10. */
 const THUMB_W = 128;
