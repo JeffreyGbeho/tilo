@@ -14,7 +14,7 @@
 
 const Clutter = require('gi.Clutter');
 const Graphene = require('gi.Graphene');
-const Logger = require('./lib/logger');
+const Logger = require('./lib/system/logger');
 
 /* Control points, from Microsoft's published motion tokens. */
 const CURVE = {

@@ -13,11 +13,11 @@
  * useful half and the half nobody implements.
  */
 
-const Tree = require('./lib/layoutTree');
-const Geometry = require('./lib/geometry');
-const WindowMover = require('./lib/windowMover');
-const { alive } = require('./lib/tileGroup');
-const Logger = require('./lib/logger');
+const Tree = require('./lib/layout/layoutTree');
+const Geometry = require('./lib/layout/geometry');
+const WindowMover = require('./lib/windows/windowMover');
+const { alive } = require('./lib/windows/tileGroup');
+const Logger = require('./lib/system/logger');
 
 function isValid(group) {
     return group

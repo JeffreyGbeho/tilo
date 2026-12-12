@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: tilo 0.6.1-1\n"
 "Report-Msgid-Bugs-To: https://github.com/JeffreyGbeho/tilo/issues\n"
-"POT-Creation-Date: 2026-09-08 20:02-0400\n"
+"POT-Creation-Date: 2026-12-11 20:31-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,68 +17,68 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: src/tilo@jeffreygbeho/extension.js:311
+#: src/tilo@jeffreygbeho/extension.js:316
 msgid "Group"
 msgstr ""
 
-#: src/tilo@jeffreygbeho/extension.js:356
-#: src/tilo@jeffreygbeho/lib/layouts.js:58
+#: src/tilo@jeffreygbeho/extension.js:361
+#: src/tilo@jeffreygbeho/lib/layout/layouts.js:58
 msgid "Custom"
 msgstr ""
 
-#: src/tilo@jeffreygbeho/lib/groupSwitcher.js:27
-msgid "Click to restore"
-msgstr ""
-
-#: src/tilo@jeffreygbeho/lib/groupSwitcher.js:27
-msgid "Right click to forget"
-msgstr ""
-
-#: src/tilo@jeffreygbeho/lib/groupSwitcher.js:27
-msgid "Esc to close"
-msgstr ""
-
-#: src/tilo@jeffreygbeho/lib/groupSwitcher.js:140
-msgid "Save what is on screen"
-msgstr ""
-
-#: src/tilo@jeffreygbeho/lib/layouts.js:31
+#: src/tilo@jeffreygbeho/lib/layout/layouts.js:31
 msgid "Two halves"
 msgstr ""
 
-#: src/tilo@jeffreygbeho/lib/layouts.js:34
+#: src/tilo@jeffreygbeho/lib/layout/layouts.js:34
 msgid "Three columns"
 msgstr ""
 
-#: src/tilo@jeffreygbeho/lib/layouts.js:37
+#: src/tilo@jeffreygbeho/lib/layout/layouts.js:37
 msgid "Main plus two"
 msgstr ""
 
-#: src/tilo@jeffreygbeho/lib/layouts.js:40
+#: src/tilo@jeffreygbeho/lib/layout/layouts.js:40
 msgid "Four quarters"
 msgstr ""
 
-#: src/tilo@jeffreygbeho/lib/layouts.js:43
+#: src/tilo@jeffreygbeho/lib/layout/layouts.js:43
 msgid "Grid 4 x 3"
 msgstr ""
 
-#: src/tilo@jeffreygbeho/lib/zoneEditor.js:24
+#: src/tilo@jeffreygbeho/lib/ui/groupSwitcher.js:27
+msgid "Click to restore"
+msgstr ""
+
+#: src/tilo@jeffreygbeho/lib/ui/groupSwitcher.js:27
+msgid "Right click to forget"
+msgstr ""
+
+#: src/tilo@jeffreygbeho/lib/ui/groupSwitcher.js:27
+msgid "Esc to close"
+msgstr ""
+
+#: src/tilo@jeffreygbeho/lib/ui/groupSwitcher.js:140
+msgid "Save what is on screen"
+msgstr ""
+
+#: src/tilo@jeffreygbeho/lib/ui/zoneEditor.js:24
 msgid "Click to split side by side"
 msgstr ""
 
-#: src/tilo@jeffreygbeho/lib/zoneEditor.js:24
+#: src/tilo@jeffreygbeho/lib/ui/zoneEditor.js:24
 msgid "Ctrl+click to stack"
 msgstr ""
 
-#: src/tilo@jeffreygbeho/lib/zoneEditor.js:25
+#: src/tilo@jeffreygbeho/lib/ui/zoneEditor.js:25
 msgid "Right click to remove"
 msgstr ""
 
-#: src/tilo@jeffreygbeho/lib/zoneEditor.js:25
+#: src/tilo@jeffreygbeho/lib/ui/zoneEditor.js:25
 msgid "Enter to save"
 msgstr ""
 
-#: src/tilo@jeffreygbeho/lib/zoneEditor.js:25
+#: src/tilo@jeffreygbeho/lib/ui/zoneEditor.js:25
 msgid "Esc to cancel"
 msgstr ""
 

@@ -12,7 +12,7 @@
 
 const Meta = require('gi.Meta');
 const Mainloop = require('mainloop');
-const Logger = require('./lib/logger');
+const Logger = require('./lib/system/logger');
 
 /* ~60 Hz. Measured cost of a poll plus hit test is well under a microsecond. */
 const POLL_INTERVAL_MS = 16;

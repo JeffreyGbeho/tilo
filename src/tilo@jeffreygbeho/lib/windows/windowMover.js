@@ -2,8 +2,8 @@
 
 const Meta = require('gi.Meta');
 const Mainloop = require('mainloop');
-const Geometry = require('./lib/geometry');
-const Logger = require('./lib/logger');
+const Geometry = require('./lib/layout/geometry');
+const Logger = require('./lib/system/logger');
 
 /* Position must land exactly; a couple of pixels covers rounding. */
 const POSITION_TOLERANCE = 2;

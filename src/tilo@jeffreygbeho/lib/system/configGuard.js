@@ -19,7 +19,7 @@
 
 const Gio = require('gi.Gio');
 const GLib = require('gi.GLib');
-const Logger = require('./lib/logger');
+const Logger = require('./lib/system/logger');
 
 /* Resolved lazily, never at import time: a throw during module load would take
    the whole extension down with it. */
