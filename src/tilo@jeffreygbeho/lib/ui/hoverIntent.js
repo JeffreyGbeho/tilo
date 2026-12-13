@@ -11,7 +11,7 @@
  */
 
 const Mainloop = require('mainloop');
-const Logger = require('./lib/logger');
+const Logger = require('./lib/system/logger');
 
 class HoverIntent {
     constructor(delayMs, action) {

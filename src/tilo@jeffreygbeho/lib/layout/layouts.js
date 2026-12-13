@@ -1,8 +1,8 @@
 /* tilo - layout definitions. Draws nothing, moves nothing. */
 
-const Tree = require('./lib/layoutTree');
-const Geometry = require('./lib/geometry');
-const { _ } = require('./lib/i18n');
+const Tree = require('./lib/layout/layoutTree');
+const Geometry = require('./lib/layout/geometry');
+const { _ } = require('./lib/system/i18n');
 
 const { leaf, branch } = Tree;
 const row = (children, weights) => branch('row', children, weights);

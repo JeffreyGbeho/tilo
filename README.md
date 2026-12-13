@@ -156,6 +156,19 @@ toolchain first.
 
 Logs are in *Settings > Extensions*, in the warnings tab, or `~/.xsession-errors`. `cinnamon-looking-glass` is the interactive debugger.
 
+### Where things live
+
+Everything is under `src/tilo@jeffreygbeho/`. `extension.js` wires the pieces together in `enable()` and gives everything back in `disable()`. The pieces are grouped by what they act on:
+
+| Folder | Acts on | Files |
+|---|---|---|
+| `lib/layout/` | Nothing but numbers. Layouts as split trees, and the arithmetic that turns a zone into pixels. Runs under plain Node. | `layoutTree.js`, `layouts.js`, `geometry.js` |
+| `lib/windows/` | Real windows. Detecting a drag or a resize, placing a window, remembering which window sits in which zone, saving and restoring arrangements. | `dragWatcher.js`, `windowMover.js`, `tileGroup.js`, `savedGroups.js` |
+| `lib/ui/` | What is drawn. The layout picker, the zone editor, the saved arrangements overlay, and their timing and motion. | `layoutPicker.js`, `zoneEditor.js`, `groupSwitcher.js`, `hoverIntent.js`, `motion.js` |
+| `lib/system/` | Shared plumbing. Logging, translation, and the guard around foreign settings. | `logger.js`, `i18n.js`, `configGuard.js` |
+
+Dependencies point one way: `ui/` uses `windows/` and `layout/`, `windows/` uses `layout/`, and everything may use `system/`. Nothing in `layout/` moves a window or draws anything.
+
 ## License
 
 GPL-3.0

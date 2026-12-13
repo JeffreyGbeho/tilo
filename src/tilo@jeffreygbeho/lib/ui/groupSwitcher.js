@@ -12,9 +12,9 @@
 const St = require('gi.St');
 const Clutter = require('gi.Clutter');
 const Main = require('ui.main');
-const Tree = require('./lib/layoutTree');
-const SavedGroups = require('./lib/savedGroups');
-const { _ } = require('./lib/i18n');
+const Tree = require('./lib/layout/layoutTree');
+const SavedGroups = require('./lib/windows/savedGroups');
+const { _ } = require('./lib/system/i18n');
 
 const CARD_W = 168;
 const CARD_H = 142;

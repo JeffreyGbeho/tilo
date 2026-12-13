@@ -11,10 +11,10 @@
  * group rather than merging into it.
  */
 
-const Geometry = require('./lib/geometry');
-const WindowMover = require('./lib/windowMover');
-const Tree = require('./lib/layoutTree');
-const Logger = require('./lib/logger');
+const Geometry = require('./lib/layout/geometry');
+const WindowMover = require('./lib/windows/windowMover');
+const Tree = require('./lib/layout/layoutTree');
+const Logger = require('./lib/system/logger');
 
 /* A window whose actor is gone has been closed; its slot is stale. */
 function alive(window) {

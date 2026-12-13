@@ -16,9 +16,9 @@
 const St = require('gi.St');
 const Clutter = require('gi.Clutter');
 const Main = require('ui.main');
-const Tree = require('./lib/layoutTree');
-const Logger = require('./lib/logger');
-const { _ } = require('./lib/i18n');
+const Tree = require('./lib/layout/layoutTree');
+const Logger = require('./lib/system/logger');
+const { _ } = require('./lib/system/i18n');
 
 function helpText() {
     return [_('Click to split side by side'), _('Ctrl+click to stack'),

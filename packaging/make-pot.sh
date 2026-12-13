@@ -18,7 +18,7 @@ xgettext --language=JavaScript --from-code=UTF-8 --keyword=_ \
          --package-name=tilo --package-version="$(dpkg-parsechangelog -S Version -l debian/changelog)" \
          --msgid-bugs-address="https://github.com/JeffreyGbeho/tilo/issues" \
          --output="$POT" \
-         "$SRC/extension.js" "$SRC"/lib/*.js
+         "$SRC/extension.js" "$SRC"/lib/*/*.js
 
 # Strings the settings window shows, which live in the schema rather than in code.
 python3 - "$SRC/settings-schema.json" "$POT" <<'PY'

@@ -8,20 +8,27 @@ const Settings = require('ui.settings');
 const Clutter = require('gi.Clutter');
 const Mainloop = require('mainloop');
 
-const Logger = require('./lib/logger');
-const Geometry = require('./lib/geometry');
-const WindowMover = require('./lib/windowMover');
-const Layouts = require('./lib/layouts');
-const ConfigGuard = require('./lib/configGuard');
-const { DragWatcher } = require('./lib/dragWatcher');
-const { LayoutPicker } = require('./lib/layoutPicker');
-const { ZoneEditor } = require('./lib/zoneEditor');
-const Tree = require('./lib/layoutTree');
-const { TileGroups } = require('./lib/tileGroup');
-const { _ } = require('./lib/i18n');
-const SavedGroups = require('./lib/savedGroups');
-const { GroupSwitcher } = require('./lib/groupSwitcher');
-const { HoverIntent } = require('./lib/hoverIntent');
+/* What the layouts are: pure data and arithmetic, no window is touched. */
+const Tree = require('./lib/layout/layoutTree');
+const Layouts = require('./lib/layout/layouts');
+const Geometry = require('./lib/layout/geometry');
+
+/* What happens to real windows: watching them, moving them, remembering them. */
+const { DragWatcher } = require('./lib/windows/dragWatcher');
+const WindowMover = require('./lib/windows/windowMover');
+const { TileGroups } = require('./lib/windows/tileGroup');
+const SavedGroups = require('./lib/windows/savedGroups');
+
+/* What is drawn on screen. */
+const { LayoutPicker } = require('./lib/ui/layoutPicker');
+const { ZoneEditor } = require('./lib/ui/zoneEditor');
+const { GroupSwitcher } = require('./lib/ui/groupSwitcher');
+const { HoverIntent } = require('./lib/ui/hoverIntent');
+
+/* Plumbing shared by everything else. */
+const Logger = require('./lib/system/logger');
+const { _ } = require('./lib/system/i18n');
+const ConfigGuard = require('./lib/system/configGuard');
 
 const UUID = 'tilo@jeffreygbeho';
 
